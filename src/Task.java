@@ -6,7 +6,7 @@ public class Task implements Comparable<Task>{
     public Task(String description, int priority, int month, int day, int year){
         this.description = description;
         this.priority = priority;
-
+        deadline(month, day, year);
     }
 
     public void extend(int days){
