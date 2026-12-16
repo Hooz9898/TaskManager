@@ -24,6 +24,6 @@ public class DueDate implements Comparable<DueDate>{
     public int compareTo(DueDate other){
 
 
-        return -1;
+        return 0;
     }
 }
