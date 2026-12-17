@@ -3,7 +3,7 @@ public class TaskStorage {
     private LinkedList<Task> taskList;
 
     public TaskStorage(){
-
+        taskList = new LinkedList<Task>();
     }
 
     public void addTask(String description, int priority, int month, int day, int year){
@@ -11,7 +11,7 @@ public class TaskStorage {
     }
 
     public void removeTask(int index){
-
+        taskList.remove(index);
     }
 
     public void editTaskPriority(int index, int days){
