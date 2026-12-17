@@ -10,23 +10,80 @@ public class DueDate implements Comparable<DueDate>{
     }
 
     public void extend(int days){
-        String[] arr = {"January, February, March, April, May, June, July, August, September, October, November, December"};
-        int[] doy = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-
-        day += days;
-
-        if(month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10){
-            if (day % 31 > 1){
-                int plus = day % 31;
-                month += plus;
-                day =
+        days += days;
+        int maxDays = 31;
+        if (month == 4) {maxDays = 30;}
+        if (month == 6) {maxDays = 30;}
+        if (month == 9) {maxDays = 30;}
+        if (month == 11) {maxDays = 30;}
+        if(month == 2){
+            if(year % 400 == 0) {
+                maxDays = 29;
+            } else {
+                maxDays = 28;
+            }
+            if (year % 4 == 0 && year % 100 != 0) {
+                maxDays = 29;
+            } else{
+                maxDays = 28;
             }
         }
-
+        if (day > maxDays){
+            day -= maxDays;
+            month++;
+            if (month > 12){
+                month = 1;
+                year++;
+            }
+            extend(0);
+        }
     }
 
     public void removeTime(int days){
-
+         day -= days;
+         int maxDays = 31;
+        if (month == 4) {maxDays = 30;}
+        if (month == 6) {maxDays = 30;}
+        if (month == 9) {maxDays = 30;}
+        if (month == 11) {maxDays = 30;}
+        if(month == 2){
+            if(year % 400 == 0) {
+                maxDays = 29;
+            } else {
+                maxDays = 28;
+            }
+            if (year % 4 == 0 && year % 100 != 0) {
+                maxDays = 29;
+            } else{
+                maxDays = 28;
+            }
+        }
+        if (day < 1) {
+            month --;
+            if (month < 1){
+                month = 12;
+                year--;
+            }
+            int previousMonthDays = 31;
+            if (month == 4) {previousMonthDays = 30;}
+            if (month == 6) {previousMonthDays = 30;}
+            if (month == 9) {previousMonthDays = 30;}
+            if (month == 11) {previousMonthDays = 30;}
+            if(month == 2){
+                if(year % 400 == 0) {
+                    previousMonthDays = 29;
+                } else {
+                    previousMonthDays = 28;
+                }
+                if (year % 4 == 0 && year % 100 != 0) {
+                    previousMonthDays = 29;
+                } else{
+                    previousMonthDays = 28;
+                }
+            }
+            days += previousMonthDays;
+            removeTime(0);
+        }
     }
 
     public String toString(){
@@ -35,7 +92,6 @@ public class DueDate implements Comparable<DueDate>{
 
     public int compareTo(DueDate other){
 
-        if (DueDate)
 
         return 0;
     }
