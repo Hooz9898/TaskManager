@@ -92,7 +92,13 @@ public class DueDate implements Comparable<DueDate>{
 
     public int compareTo(DueDate other){
 
+        if(year != other.year){
+            return other.year - year;
+        }
+        if(month != other.month){
+            return other.month - month;
+        }
+        return other.day - day;
 
-        return 0;
     }
 }
