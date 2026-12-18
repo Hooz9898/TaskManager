@@ -30,11 +30,23 @@ public class TaskStorage {
     }
 
     public void extendTaskDeadline(int index, int days){
-
+        Task temp = taskList.remove(index);
+        temp.extend(days);
+        int tIndex = 0;
+        while(tIndex < taskList.size() && temp.compareTo(taskList.get(tIndex)) <0){
+            tIndex++;
+        }
+        taskList.add(tIndex,temp);
     }
 
     public void removeTimeTask(int index, int days){
-
+        Task temp = taskList.remove(index);
+        temp.removeTime(days);
+        int newIndex = 0;
+        while (newIndex < taskList.size() && temp.compareTo(taskList.get(newIndex)) < 0){
+            newIndex++;
+        }
+        taskList.add(newIndex, temp);
     }
 
     public Task getNext(){
