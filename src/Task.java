@@ -17,7 +17,7 @@ public class Task implements Comparable<Task>{
         deadline.removeTime(days);
     }
 
-    public void setPriority(){
+    public void setPriority(int priority){
         this.priority = priority;
     }
 

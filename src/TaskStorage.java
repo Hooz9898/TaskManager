@@ -20,12 +20,13 @@ public class TaskStorage {
     }
 
     public void editTaskPriority(int index, int newPriority){
-        Task tempTask = taskList.remove(index);
-        tempTask.setPriority(newPriority); //newPriority bug
-        int temp = 0; //compareTo bug cuz temp is int?
-        while (temp < taskList.size() && temp.compareTo(taskList.get(temp)) < 0){
-            temp++;
+        Task temp = taskList.remove(index);
+        temp.setPriority(newPriority); //newPriority bug
+        int tempIndex = 0; //compareTo bug cuz temp is int?
+        while (tempIndex < taskList.size() && temp.compareTo(taskList.get(tempIndex)) < 0){
+            tempIndex++;
         }
+        taskList.add(tempIndex, temp);
     }
 
     public void extendTaskDeadline(int index, int days){
