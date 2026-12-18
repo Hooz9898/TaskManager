@@ -50,11 +50,22 @@ public class TaskStorage {
     }
 
     public Task getNext(){
-
-
+        if(taskList.size() == 0){
+            return null;
+        }
+        return taskList.remove(0);
     }
 
     public String toString(){
-        return " ";
+        String finalemente = "";
+        for(int i = 0; i< taskList.size(); i++){
+            finalemente += taskList.get(i).toString();
+            if(i< taskList.size() - 1){
+                finalemente += "\n\n";
+            }
+        }
+
+
+        return finalemente;
     }
 }
